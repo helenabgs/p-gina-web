@@ -1,0 +1,245 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7c4d7">
+  <meta name="description" content="Tarjeta de presentación digital de Helena Bergillos Espejo, estudiante de Criminología.">
+  <title>Helena Bergillos Espejo | Criminología</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+    :root {
+      --pink: #e98caf;
+      --pink-dark: #c85e89;
+      --pink-light: #fff0f5;
+      --ink: #382631;
+      --muted: #866f7b;
+      --white: #fffdfd;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(255,255,255,.9) 0 2px, transparent 3px),
+        radial-gradient(circle at 86% 78%, rgba(255,255,255,.75) 0 3px, transparent 4px),
+        linear-gradient(135deg, #f8d7e4 0%, #f3b8cf 48%, #fbe5ed 100%);
+      background-size: 90px 90px, 120px 120px, auto;
+    }
+
+    .card {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 430px);
+      padding: 48px 34px 34px;
+      overflow: hidden;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 30px;
+      background: rgba(255,253,253,.88);
+      box-shadow: 0 24px 70px rgba(137, 65, 96, .18);
+      backdrop-filter: blur(14px);
+      animation: appear .7s ease both;
+    }
+
+    .card::before, .card::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      background: var(--pink-light);
+    }
+    .card::before { width: 210px; height: 210px; top: -125px; right: -85px; }
+    .card::after { width: 150px; height: 150px; bottom: -100px; left: -75px; }
+
+    .monogram {
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 24px;
+      border: 1px solid #f1c3d5;
+      border-radius: 50%;
+      color: var(--pink-dark);
+      background: linear-gradient(145deg, #fff8fb, #f9dce8);
+      box-shadow: 0 8px 24px rgba(200,94,137,.13), inset 0 0 0 6px rgba(255,255,255,.65);
+      font-family: "Playfair Display", serif;
+      font-size: 34px;
+      letter-spacing: -3px;
+    }
+
+    .eyebrow {
+      margin: 0 0 11px;
+      color: var(--pink-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(29px, 7vw, 36px);
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    .degree {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0 0;
+      padding: 9px 15px;
+      border: 1px solid #f2d0dd;
+      border-radius: 999px;
+      color: #9c5271;
+      background: #fff5f8;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .degree span { font-size: 15px; }
+
+    .intro {
+      max-width: 290px;
+      margin: 23px auto 28px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .links { display: grid; gap: 12px; }
+    .button {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      color: white;
+      background: linear-gradient(110deg, #d978a0, #c85e89);
+      box-shadow: 0 7px 16px rgba(200,94,137,.2);
+      font: 600 14px "DM Sans", sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 11px 22px rgba(200,94,137,.27);
+    }
+    .button:focus-visible {
+      outline: 3px solid #8e3d63;
+      outline-offset: 3px;
+    }
+    .button.secondary {
+      color: #a64e74;
+      border-color: #efc3d5;
+      background: #fff8fb;
+      box-shadow: none;
+    }
+    .button.secondary:hover { background: #ffedf4; }
+    .button .icon { width: 18px; height: 18px; flex: 0 0 auto; }
+
+    .secret {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin: 0;
+      color: #a64e74;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 17px;
+      line-height: 1.5;
+      transition: max-height .4s ease, opacity .35s ease, margin .35s ease;
+    }
+    .secret.visible {
+      max-height: 100px;
+      opacity: 1;
+      margin: 18px 0 0;
+    }
+
+    .footer {
+      margin: 30px 0 0;
+      color: #ad929f;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(14px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="monogram" aria-hidden="true">HB</div>
+    <p class="eyebrow">Tarjeta de presentación</p>
+    <h1>Helena Bergillos<br>Espejo</h1>
+    <p class="degree"><span aria-hidden="true">✦</span> Estudiante de Criminología</p>
+    <p class="intro">
+      Interesada en el ámbito criminológico, la investigación y el conocimiento de la conducta humana.
+    </p>
+
+    <nav class="links" aria-label="Redes profesionales y sociales">
+      <a class="button" href="https://www.linkedin.com/in/helena-bergillos-espejo-6a8824325" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 18V9.7H5.6V18h2.74ZM6.97 8.57a1.59 1.59 0 1 0 0-3.18 1.59 1.59 0 0 0 0 3.18ZM18.4 18v-4.55c0-2.44-1.3-3.58-3.03-3.58a2.62 2.62 0 0 0-2.36 1.3V9.7h-2.74V18h2.74v-4.1c0-1.08.2-2.13 1.55-2.13s1.36 1.25 1.36 2.2V18h2.48Z"/></svg>
+        LinkedIn
+      </a>
+
+      <a class="button secondary" href="https://www.instagram.com/helenabgs__?lqvp=a2dycnF0bmh6d3N2&utm_source=qr" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+
+      <button class="button secondary" id="secretButton" type="button" aria-expanded="false" aria-controls="secretMessage">
+        <span aria-hidden="true">♡</span> Descubre el mensaje secreto
+      </button>
+    </nav>
+
+    <p class="secret" id="secretMessage" role="status" aria-live="polite">
+      “El futuro pertenece a quienes creen en la belleza de sus sueños.” ✨
+    </p>
+    <p class="footer">Gracias por visitar mi perfil</p>
+  </main>
+
+  <script>
+    const secretButton = document.getElementById("secretButton");
+    const secretMessage = document.getElementById("secretMessage");
+
+    secretButton.addEventListener("click", () => {
+      const isVisible = secretMessage.classList.toggle("visible");
+      secretButton.setAttribute("aria-expanded", String(isVisible));
+      secretButton.innerHTML = isVisible
+        ? '<span aria-hidden="true">♡</span> Ocultar mensaje'
+        : '<span aria-hidden="true">♡</span> Descubre el mensaje secreto';
+    });
+  </script>
+</body>
+</html>
+'''
+
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"Archivo creado: {path} ({path.stat().st_size} bytes)")
